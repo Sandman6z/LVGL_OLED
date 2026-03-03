@@ -23,8 +23,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "lvgl/lvgl.h"
-#include "lv_port_disp.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -90,17 +89,6 @@ int main(void)
   MX_GPIO_Init();
   MX_I2C1_Init();
   /* USER CODE BEGIN 2 */
-  
-  /* 1. Initialize LVGL library */
-  lv_init();
-
-  /* 2. Initialize display porting (SSD1306 and LVGL display driver) */
-  lv_port_disp_init(&hi2c1);
-
-  /* 3. Create a simple LVGL demo */
-  lv_obj_t * label = lv_label_create(lv_screen_active());
-  lv_label_set_text(label, "Hello LVGL v9!");
-  lv_obj_align(label, LV_ALIGN_CENTER, 0, 0);
 
   /* USER CODE END 2 */
 
@@ -108,12 +96,6 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    /* 4. Run LVGL timer handler (this handles redrawing, events, etc.) */
-    lv_timer_handler();
-    
-    /* Small delay or use RTOS task delay */
-    HAL_Delay(5);
-
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
