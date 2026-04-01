@@ -113,8 +113,7 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-    lv_timer_handler();
-    HAL_Delay(5);
+
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
