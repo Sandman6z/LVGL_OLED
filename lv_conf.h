@@ -26,6 +26,9 @@
  */
 #define LV_COLOR_DEPTH     1
 
+/* Disable assembly optimizations - not needed for small MCU */
+#define LV_USE_DRAW_SW_ASM LV_DRAW_SW_ASM_NONE
+
 /* Swap the 2 bytes of RGB565 color. Useful if the display has a 8-bit interface (e.g. SPI)*/
 #define LV_COLOR_16_SWAP   0
 
@@ -360,7 +363,7 @@
 #define LV_USE_IMAGEBUTTON          1
 
 /* 1: Enable button matrix widget */
-#define LV_USE_BUTTONMATRIX         1
+#define LV_USE_BUTTONMATRIX         0
 
 /* 1: Enable keyboard widget */
 #define LV_USE_KEYBOARD             1
@@ -447,7 +450,7 @@
 #define LV_USE_IMAGEBUTTON          1
 
 /* 1: Enable button matrix widget */
-#define LV_USE_BUTTONMATRIX         1
+#define LV_USE_BUTTONMATRIX         0
 
 /* 1: Enable keyboard widget */
 #define LV_USE_KEYBOARD             1
@@ -478,9 +481,9 @@
  *==================*/
 
 /* 1: Enable built-in themes */
-#define LV_USE_THEME_DEFAULT        1
-#define LV_USE_THEME_MONO           1
-#define LV_USE_THEME_SIMPLE         1
+#define LV_USE_THEME_DEFAULT        0
+#define LV_USE_THEME_MONO           0
+#define LV_USE_THEME_SIMPLE         0
 
 /*==================
    Misc settings
@@ -1059,8 +1062,78 @@
 #endif
 
 /*==================
+   Disable optional libraries to reduce FLASH
+ *==================*/
+#define LV_USE_QRCODE               0
+#define LV_USE_BARCODE              0
+
+/*==================
    End of configuration
  *==================*/
+
+/* Minimal override for STM32F103C8 (64KB flash) - keep only essentials */
+/* Reduce memory usage */
+#undef LV_MEM_SIZE
+#define LV_MEM_SIZE                (4 * 1024U)
+
+/* Monochrome OLED */
+#undef LV_COLOR_DEPTH
+#define LV_COLOR_DEPTH            1
+
+/* Disable heavy libraries and decoders */
+#undef LV_USE_QRCODE
+#undef LV_USE_BARCODE
+#undef LV_USE_FREETYPE
+#undef LV_USE_RLOTTIE
+#undef LV_USE_TINY_TTF
+
+/* Disable themes, complex drawing and optional features */
+#undef LV_USE_THEME_DEFAULT
+#define LV_USE_THEME_DEFAULT       0
+#undef LV_USE_THEME_SIMPLE
+#define LV_USE_THEME_SIMPLE        0
+#undef LV_USE_ANIMATION
+#define LV_USE_ANIMATION          0
+#undef LV_USE_OPA
+#define LV_USE_OPA                0
+#undef LV_USE_GRADIENT
+#define LV_USE_GRADIENT           0
+#undef LV_USE_TRANSFORM
+#define LV_USE_TRANSFORM          0
+#undef LV_USE_ANTIALIAS
+#define LV_USE_ANTIALIAS          0
+
+/* Widgets: keep only label and button (add more only if needed) */
+#undef LV_USE_BUTTON
+#define LV_USE_BUTTON              1
+#undef LV_USE_LABEL
+#define LV_USE_LABEL               1
+#undef LV_USE_IMAGE
+#define LV_USE_IMAGE               0
+#undef LV_USE_CANVAS
+#define LV_USE_CANVAS              0
+#undef LV_USE_TABLE
+#define LV_USE_TABLE               0
+#undef LV_USE_CHART
+#define LV_USE_CHART               0
+#undef LV_USE_TEXTAREA
+#define LV_USE_TEXTAREA            0
+#undef LV_USE_KEYBOARD
+#define LV_USE_KEYBOARD            0
+#undef LV_USE_DROPDOWN
+#define LV_USE_DROPDOWN            0
+#undef LV_USE_LIST
+#define LV_USE_LIST                0
+#undef LV_USE_SPAN
+#define LV_USE_SPAN                0
+
+/* Disable file systems, codecs and examples/demos */
+#undef LV_USE_FS
+#define LV_USE_FS                  0
+#undef CONFIG_LV_BUILD_EXAMPLES
+#define CONFIG_LV_BUILD_EXAMPLES   OFF
+#undef CONFIG_LV_BUILD_DEMOS
+#define CONFIG_LV_BUILD_DEMOS      OFF
 
 #endif /*LV_CONF_H*/
 
