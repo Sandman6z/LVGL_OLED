@@ -57,9 +57,6 @@ typedef lv_screen_load_anim_t       lv_scr_load_anim_t;
 
 #if LV_USE_BUTTONMATRIX
 typedef lv_buttonmatrix_ctrl_t      lv_btnmatrix_ctrl_t;
-#else
-/* Fallback type when buttonmatrix is disabled to keep API compatibility */
-typedef int                         lv_btnmatrix_ctrl_t;
 #endif /* LV_USE_BUTTONMATRIX */
 
 #if LV_USE_IMAGEBUTTON

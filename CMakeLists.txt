@@ -34,32 +34,8 @@ enable_language(C ASM)
 # Create an executable object type
 add_executable(${CMAKE_PROJECT_NAME})
 
-# Compile optimization for memory-constrained STM32F103C8
-target_compile_options(${CMAKE_PROJECT_NAME} PRIVATE
-    -Os              # Size optimization
-    -flto            # Link-time optimization
-    -ffunction-sections
-    -fdata-sections
-)
-
-target_link_options(${CMAKE_PROJECT_NAME} PRIVATE
-    -Wl,--gc-sections
-)
-
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)
-
-# Add LVGL library
-add_subdirectory(Drivers/lvgl-9.5.0)
-
-# Exclude Helium ASM optimization files that cause assembler errors
-target_sources(lvgl PRIVATE
-    # Remove problematic .S files that include C headers
-)
-set_source_files_properties(
-    "Drivers/lvgl-9.5.0/src/draw/sw/blend/helium/lv_blend_helium.S"
-    PROPERTIES HEADER_FILE_ONLY TRUE
-)
 
 # Link directories setup
 target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
@@ -68,8 +44,9 @@ target_link_directories(${CMAKE_PROJECT_NAME} PRIVATE
 
 # Add sources to executable
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
-    # Core/Src/oled.c  # Temporarily disabled to analyze FLASH usage
-    # Core/Src/lv_port_disp.c  # Temporarily disabled to analyze FLASH usage
+    # Add user sources here
+    Core/Src/oled.c
+    Core/Src/oled_ui.c
 )
 
 # Add include paths
@@ -88,7 +65,6 @@ list(REMOVE_ITEM CMAKE_C_IMPLICIT_LINK_LIBRARIES ob)
 # Add linked libraries
 target_link_libraries(${CMAKE_PROJECT_NAME}
     stm32cubemx
-    lvgl
 
     # Add user defined libraries
 )

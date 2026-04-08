@@ -1,0 +1,5 @@
+C:/Users/boe/Desktop/LVGL_OLED/Drivers/lvgl-9.5.0/src/draw/sw/../../misc/lv_area.h:107:20:lv_area_copy	16	static
+C:/Users/boe/Desktop/LVGL_OLED/Drivers/lvgl-9.5.0/src/draw/sw/../../misc/../stdlib/lv_string.h:73:20:lv_memzero	16	static
+C:/Users/boe/Desktop/LVGL_OLED/Drivers/lvgl-9.5.0/src/draw/sw/lv_draw_sw_arc.c:53:6:lv_draw_sw_arc	648	static
+C:/Users/boe/Desktop/LVGL_OLED/Drivers/lvgl-9.5.0/src/draw/sw/lv_draw_sw_arc.c:252:13:add_circle	64	static
+C:/Users/boe/Desktop/LVGL_OLED/Drivers/lvgl-9.5.0/src/draw/sw/lv_draw_sw_arc.c:272:13:get_rounded_area	48	static

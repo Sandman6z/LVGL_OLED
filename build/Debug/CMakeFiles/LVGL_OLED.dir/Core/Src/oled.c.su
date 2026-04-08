@@ -1,0 +1,6 @@
+C:/Users/boe/Desktop/LVGL_OLED/Core/Src/oled.c:31:13:OLED_WriteCommand	32	static
+C:/Users/boe/Desktop/LVGL_OLED/Core/Src/oled.c:37:13:OLED_WriteData	32	static
+C:/Users/boe/Desktop/LVGL_OLED/Core/Src/oled.c:43:6:OLED_Init	8	static
+C:/Users/boe/Desktop/LVGL_OLED/Core/Src/oled.c:76:6:OLED_Clear	16	static
+C:/Users/boe/Desktop/LVGL_OLED/Core/Src/oled.c:85:6:OLED_DrawPixel	16	static
+C:/Users/boe/Desktop/LVGL_OLED/Core/Src/oled.c:99:6:OLED_Update	16	static

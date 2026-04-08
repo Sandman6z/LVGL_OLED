@@ -56,43 +56,42 @@ extern "C" {
 #include "src/font/imgfont/lv_imgfont.h"
 #include "src/font/font_manager/lv_font_manager.h"
 
-/* Widgets - only button and label included */
-/* #include "src/widgets/animimage/lv_animimage.h" */
-/* #include "src/widgets/arc/lv_arc.h" */
-/* #include "src/widgets/arclabel/lv_arclabel.h" */
-/* #include "src/widgets/bar/lv_bar.h" */
+#include "src/widgets/animimage/lv_animimage.h"
+#include "src/widgets/arc/lv_arc.h"
+#include "src/widgets/arclabel/lv_arclabel.h"
+#include "src/widgets/bar/lv_bar.h"
 #include "src/widgets/button/lv_button.h"
-/* #include "src/widgets/buttonmatrix/lv_buttonmatrix.h" */
-/* #include "src/widgets/calendar/lv_calendar.h" */
-/* #include "src/widgets/canvas/lv_canvas.h" */
-/* #include "src/widgets/chart/lv_chart.h" */
-/* #include "src/widgets/checkbox/lv_checkbox.h" */
-/* #include "src/widgets/dropdown/lv_dropdown.h" */
-/* #include "src/widgets/gif/lv_gif.h" */
-/* #include "src/widgets/image/lv_image.h" */
-/* #include "src/widgets/imagebutton/lv_imagebutton.h" */
-/* #include "src/widgets/keyboard/lv_keyboard.h" */
+#include "src/widgets/buttonmatrix/lv_buttonmatrix.h"
+#include "src/widgets/calendar/lv_calendar.h"
+#include "src/widgets/canvas/lv_canvas.h"
+#include "src/widgets/chart/lv_chart.h"
+#include "src/widgets/checkbox/lv_checkbox.h"
+#include "src/widgets/dropdown/lv_dropdown.h"
+#include "src/widgets/gif/lv_gif.h"
+#include "src/widgets/image/lv_image.h"
+#include "src/widgets/imagebutton/lv_imagebutton.h"
+#include "src/widgets/keyboard/lv_keyboard.h"
 #include "src/widgets/label/lv_label.h"
-/* #include "src/widgets/led/lv_led.h" */
-/* #include "src/widgets/line/lv_line.h" */
-/* #include "src/widgets/list/lv_list.h" */
-/* #include "src/widgets/lottie/lv_lottie.h" */
-/* #include "src/widgets/menu/lv_menu.h" */
-/* #include "src/widgets/msgbox/lv_msgbox.h" */
-/* #include "src/widgets/roller/lv_roller.h" */
-/* #include "src/widgets/scale/lv_scale.h" */
-/* #include "src/widgets/slider/lv_slider.h" */
-/* #include "src/widgets/span/lv_span.h" */
-/* #include "src/widgets/spinbox/lv_spinbox.h" */
-/* #include "src/widgets/spinner/lv_spinner.h" */
-/* #include "src/widgets/switch/lv_switch.h" */
-/* #include "src/widgets/table/lv_table.h" */
-/* #include "src/widgets/tabview/lv_tabview.h" */
-/* #include "src/widgets/textarea/lv_textarea.h" */
-/* #include "src/widgets/tileview/lv_tileview.h" */
-/* #include "src/widgets/win/lv_win.h" */
-/* #include "src/widgets/3dtexture/lv_3dtexture.h" */
-/* #include "src/widgets/ime/lv_ime_pinyin.h" */
+#include "src/widgets/led/lv_led.h"
+#include "src/widgets/line/lv_line.h"
+#include "src/widgets/list/lv_list.h"
+#include "src/widgets/lottie/lv_lottie.h"
+#include "src/widgets/menu/lv_menu.h"
+#include "src/widgets/msgbox/lv_msgbox.h"
+#include "src/widgets/roller/lv_roller.h"
+#include "src/widgets/scale/lv_scale.h"
+#include "src/widgets/slider/lv_slider.h"
+#include "src/widgets/span/lv_span.h"
+#include "src/widgets/spinbox/lv_spinbox.h"
+#include "src/widgets/spinner/lv_spinner.h"
+#include "src/widgets/switch/lv_switch.h"
+#include "src/widgets/table/lv_table.h"
+#include "src/widgets/tabview/lv_tabview.h"
+#include "src/widgets/textarea/lv_textarea.h"
+#include "src/widgets/tileview/lv_tileview.h"
+#include "src/widgets/win/lv_win.h"
+#include "src/widgets/3dtexture/lv_3dtexture.h"
+#include "src/widgets/ime/lv_ime_pinyin.h"
 
 #include "src/debugging/sysmon/lv_sysmon.h"
 #include "src/debugging/monkey/lv_monkey.h"
@@ -102,13 +101,7 @@ extern "C" {
 #include "src/others/file_explorer/lv_file_explorer.h"
 #include "src/others/translation/lv_translation.h"
 
-#include "src/others/fragment/lv_fragment.h"
-#include "src/others/file_explorer/lv_file_explorer.h"
-#include "src/others/translation/lv_translation.h"
-
-// Disabled libraries to reduce FLASH usage for STM32F103C8
-// #include "src/libs/barcode/lv_barcode.h"
-// #include "src/libs/qrcode/lv_qrcode.h"
+#include "src/libs/barcode/lv_barcode.h"
 #include "src/libs/bin_decoder/lv_bin_decoder.h"
 #include "src/libs/bmp/lv_bmp.h"
 #include "src/libs/rle/lv_rle.h"
@@ -119,6 +112,7 @@ extern "C" {
 #include "src/libs/gltf/gltf_data/lv_gltf_model.h"
 #include "src/libs/gltf/gltf_view/lv_gltf.h"
 #include "src/libs/gstreamer/lv_gstreamer.h"
+#include "src/libs/qrcode/lv_qrcode.h"
 #include "src/libs/tjpgd/lv_tjpgd.h"
 #include "src/libs/libjpeg_turbo/lv_libjpeg_turbo.h"
 #include "src/libs/freetype/lv_freetype.h"

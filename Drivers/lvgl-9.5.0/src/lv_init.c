@@ -34,22 +34,14 @@
 #include "draw/lv_draw.h"
 #include "misc/lv_async.h"
 #include "misc/lv_fs_private.h"
-#if LV_USE_GIF
-    #include "widgets/gif/lv_gif.h"
-#endif
-#if LV_USE_SPAN
-    #include "widgets/span/lv_span.h"
-#endif
-#if LV_USE_THEME_SIMPLE
-    #include "themes/simple/lv_theme_simple.h"
-#endif
+#include "widgets/gif/lv_gif.h"
+#include "widgets/span/lv_span.h"
+#include "themes/simple/lv_theme_simple.h"
 #include "misc/lv_fs.h"
 #include "osal/lv_os_private.h"
 #include "debugging/sysmon/lv_sysmon_private.h"
 #include "others/translation/lv_translation.h"
-#if LV_USE_SDL || LV_USE_WAYLAND || LV_USE_X11_WINDOW
-    #include "drivers/wayland/lv_wayland_private.h"
-#endif
+#include "drivers/wayland/lv_wayland_private.h"
 
 #if LV_USE_SVG
     #include "libs/svg/lv_svg_decoder.h"
